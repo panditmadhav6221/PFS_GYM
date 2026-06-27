@@ -141,4 +141,3 @@ Here are the scripts defined in `package.json`:
 *   `npm run db:push` / `bun run db:push`: Pushes changes from `schema.prisma` directly to the database.
 *   `npm run db:generate` / `bun run db:generate`: Regenerates the local `@prisma/client` types.
 *   `npm run db:migrate` / `bun run db:migrate`: Creates and applies a database migration.
-*   
