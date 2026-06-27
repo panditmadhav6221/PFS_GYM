@@ -1,13 +1,45 @@
 'use client';
 
 import { Zap, Instagram, Twitter, Youtube, ArrowUp } from 'lucide-react';
+import Link from 'next/link';
 
-const footerLinks = {
-  Studio: ['About Us', 'Our Team', 'Careers', 'Press', 'Partners'],
-  Programs: ['Personal Training', 'Group Classes', 'Corporate Wellness', 'Online Coaching', 'Sports Science'],
-  Resources: ['Blog', 'Workout Plans', 'Nutrition Guide', 'FAQ', 'Support'],
-  Legal: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Refund Policy'],
-};
+const footerLinks = [
+  {
+    title: 'Studio',
+    links: [
+      { name: 'About Us', href: '/about' },
+      { name: 'Our Team', href: '/about' },
+      { name: 'Careers', href: '#' },
+      { name: 'Press Info', href: '#' }
+    ]
+  },
+  {
+    title: 'Programs',
+    links: [
+      { name: 'Personal Coaching', href: '/programs' },
+      { name: 'Class Schedule', href: '/programs' },
+      { name: 'Recovery Suite', href: '/about' },
+      { name: 'Corporate Wellness', href: '#' }
+    ]
+  },
+  {
+    title: 'Toolkit & Resources',
+    links: [
+      { name: 'AI Fitness Assistant', href: '/tools' },
+      { name: 'BMI Composition', href: '/tools' },
+      { name: 'Macros Breakdowns', href: '/tools' },
+      { name: 'FAQ Help', href: '/contact#faq' }
+    ]
+  },
+  {
+    title: 'Legal',
+    links: [
+      { name: 'Privacy Policy', href: '#' },
+      { name: 'Terms of Service', href: '#' },
+      { name: 'Cookie Policy', href: '#' }
+    ]
+  }
+];
 
 const socials = [
   { icon: Instagram, label: 'Instagram' },
@@ -21,48 +53,50 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/5">
+    <footer className="relative border-t border-white/5 bg-[#08080a] z-10">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 py-16">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8 mb-16">
           {/* Brand */}
-          <div className="col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
-                <Zap className="w-5 h-5 text-white" />
+          <div className="col-span-2 space-y-6">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-orange to-brand-gold flex items-center justify-center">
+                <Zap className="w-5 h-5 text-black" />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-bold text-white tracking-wide leading-none">PRECISION</span>
-                <span className="text-[10px] text-white/30 uppercase tracking-[0.2em] leading-none mt-0.5">Fitness Studio</span>
+                <span className="text-sm font-black text-white tracking-wide leading-none">PRECISION</span>
+                <span className="text-[9px] text-white/40 uppercase tracking-[0.25em] mt-0.5 font-bold">Fitness Studio</span>
               </div>
-            </div>
-            <p className="text-white/30 text-sm leading-relaxed mb-6 max-w-xs">
-              The future of fitness is here. Experience technology-driven training that delivers
-              measurable, science-backed results.
+            </Link>
+            <p className="text-white/30 text-xs leading-relaxed max-w-xs">
+              The future of biometric performance is here. Experience data-driven conditioning models designed for peak metabolic efficiency.
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-2">
               {socials.map((social) => (
                 <button
                   key={social.label}
-                  className="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-colors group"
+                  className="w-9 h-9 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-colors group"
                   aria-label={social.label}
                 >
-                  <social.icon className="w-4 h-4 text-white/40 group-hover:text-neon-blue transition-colors" />
+                  <social.icon className="w-4 h-4 text-white/40 group-hover:text-brand-orange transition-colors" />
                 </button>
               ))}
             </div>
           </div>
 
           {/* Link Columns */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold mb-4">{title}</h4>
+          {footerLinks.map((col) => (
+            <div key={col.title}>
+              <h4 className="text-[10px] uppercase tracking-[0.2em] text-white/50 font-black mb-4">{col.title}</h4>
               <ul className="space-y-2.5">
-                {links.map((link) => (
-                  <li key={link}>
-                    <button className="text-sm text-white/30 hover:text-neon-blue transition-colors duration-200">
-                      {link}
-                    </button>
+                {col.links.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      className="text-xs text-white/40 hover:text-brand-orange transition-colors duration-200 font-semibold"
+                    >
+                      {link.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -73,15 +107,15 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="section-divider mb-8" />
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/20">
-            © 2026 Precision Fitness Studio. All rights reserved. Designed with precision.
+          <p className="text-[10px] uppercase font-bold text-white/20 tracking-wider">
+            © 2026 Precision Fitness Studio. All rights reserved. Engineered for peak output.
           </p>
           <button
             onClick={scrollToTop}
-            className="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition-all duration-300 group"
+            className="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-white/10 transition-all duration-300 group"
             aria-label="Scroll to top"
           >
-            <ArrowUp className="w-4 h-4 text-white/40 group-hover:text-neon-blue transition-colors group-hover:-translate-y-0.5" />
+            <ArrowUp className="w-4 h-4 text-white/40 group-hover:text-brand-orange transition-colors group-hover:-translate-y-0.5" />
           </button>
         </div>
       </div>
